@@ -1,3 +1,5 @@
+Currently we will use the `PkgBenchmark` 
+
 ````julia
 benchmarkpkg("C:\\Users\\david\\.julia\\dev\\Mimi\\benchmark\\benchmarks.jl", resultfile="run2.json")
 ````
