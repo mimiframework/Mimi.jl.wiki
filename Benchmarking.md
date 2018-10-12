@@ -23,7 +23,7 @@ jl #start a Julia1.0 REPL
 
 #### Benchmarking
 
-The benchmarking tool depends on the `Mimi/bechmark/benchmarks.jl` file, which instructs it on what code to test.  Currently this script calls `RegionTutorialBenchmarks.jl`, which runs both the one-region and two-region tutorials.  This file can be changed, but since it must be consistent between compared branches in order to get sensible results, **do not change this file without communicating with the rest of the development team**.  In summary, the workflow for benchmarking will include running the test code for both branches being considered, save a results file for each, and then comparing the two files and outputting this comparison into a pre-formatted Markdown file.
+The benchmarking tool depends on the `Mimi/bechmark/benchmarks.jl` file, which instructs it on what code to test.  This file can be changed, but since it must be consistent between compared branches in order to get sensible results, **do not change this file without communicating with the rest of the development team**.  Currently the script calls `RegionTutorialBenchmarks.jl`, which runs both the one-region and two-region tutorials.  In summary, the workflow for benchmarking will include running the test code for both branches being considered, save a results `.json` file for each, and then comparing the two files and outputting this comparison into a pre-formatted Markdown `.md` file.
  
 The first step is to produce the `.json` results files for both test runs.  
 
@@ -39,7 +39,7 @@ benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resul
 benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
 ````
 
-The next step will be to compare the two results files and output a formatted Markdown file, which presents the results and a also notes any significant regressions or improvements.
+The next step will be to compare the two results files and output a formatted Markdown `.md` file, which presents the results and a also notes any significant regressions or improvements.
 
 ````julia
 export_markdown("comparison.md", judge(readresults("masterrun.json"), readresults("enhancementrun.json")))
