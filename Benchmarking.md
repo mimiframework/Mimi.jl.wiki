@@ -16,7 +16,6 @@ jl #start a Julia1.0 REPL
   [e4e893b0] Mimi v0.5.0+ [`~/.julia/dev/Mimi`]
   [32113eaa] PkgBenchmark v0.1.1+ #master (https://github.com/JuliaCI/PkgBenchmark.jl.git)
   
-  ...
 ```
 
 #### Benchmarking
