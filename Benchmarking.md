@@ -1,5 +1,7 @@
 Currently we will use the [PkgBenchmark](https://github.com/JuliaCI/PkgBenchmark.jl) package to do basic benchmarking for Mimi.  The goal is to provide a straightforward way to run small performance checks to support design decisions and ensure that changes made to Mimi do not negatively affect performance in a significant way.
 
+Note that it would be prudent to also run these tests between two identical Mimi versions (ie. run master twice, saving each run to different files and then comparing them), to ensure that the package is properly benchmarking.  This comparison file **should** show no differences.
+
 #### Required Infrastructure
 
 To use these tools, use Julia 1.0, and versions of Mimi that has been ported to Julia 1.0.  You will also need to work on the Master branch of PkgBenchmark (thus the call to `add PkgBenchmark#master`), as opposed to the latest tagged version.  Note that **you must work in your Julia default environment**, as as PkgBenchmark cannot yet pick up other environments.  A setup for working with these tools may look like the following:
