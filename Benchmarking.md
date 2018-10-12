@@ -8,12 +8,12 @@ To use these tools, use Julia 1.0, and versions of Mimi that has been ported to 
 jl #start a Julia1.0 REPL
 ] activate default #activate default environment
 ] add PkgBenchmark#master #add PkgBenchmark and checkout master branch 
-] add Mimi#master #add Mimi and checkout master branch
+] dev Mimi #add local Mimi
 
 #look at the status
 ] st
     Status `~/.julia/dev/Mimi/default/Project.toml`
-  [e4e893b0] Mimi v0.5.0+ #master (https://github.com/anthofflab/Mimi.jl.git)
+  [e4e893b0] Mimi v0.5.0+ [`~/.julia/dev/Mimi`]
   [32113eaa] PkgBenchmark v0.1.1+ #master (https://github.com/JuliaCI/PkgBenchmark.jl.git)
   
   ...
@@ -28,11 +28,12 @@ The first step is to produce the `.json` results files for both test runs.
 ````julia
 using PkgBenchmark 
 
-#get first run results
-benchmarkpkg(benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "masterrun.json")
+#checkout your master or baseline branch now
 
-#change branch and get second run results
-add Mimi#branch
+benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "masterrun.json")
+
+#checkout your new branch now
+
 benchmarkpkg(benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
 ````
 
