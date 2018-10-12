@@ -39,7 +39,7 @@ benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resul
 benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
 ````
 
-The next step will be to compare the two results files and output a formatted Markdown `.md` file, which presents the results and a also notes any significant regressions or improvements.  Note that this assumes your first argument to `judge` is the "target" run and the second is the "baseline" run.
+The next step will be to compare the two results files and output a formatted Markdown `.md` file, which presents the results and also highlights any significant regressions or improvements.  Note that this assumes your first argument to `judge` is the "target" run and the second is the "baseline" run.
 
 ````julia
 export_markdown("comparison.md", judge(readresults("enhancementrun.json"), readresults("masterrun.json")))
