@@ -4,7 +4,7 @@ Currently we will use the [PkgBenchmark](https://github.com/JuliaCI/PkgBenchmark
 
 To use these tools, use Julia 1.0, and versions of Mimi that has been ported to Julia 1.0.  You will also need to work on the Master branch of PkgBenchmark (thus the call to `add PkgBenchmark#master`), as opposed to the latest tagged version.  Note that **you must work in your Julia default environment**, as as PkgBenchmark cannot yet pick up other environments.  A setup for working with these tools may look like the following:
 
-```Julia
+```
 jl #start a Julia1.0 REPL
 ] activate v1.0 #activate default environment
 ] add BenchmarkTools 
