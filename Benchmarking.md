@@ -6,7 +6,7 @@ To use these tools, use Julia 1.0, and versions of Mimi that has been ported to 
 
 ```Julia
 jl #start a Julia1.0 REPL
-] activate default #activate default environment
+] activate v1.0 #activate default environment
 ] add PkgBenchmark#master #add PkgBenchmark and checkout master branch 
 ] dev Mimi #add local Mimi
 
