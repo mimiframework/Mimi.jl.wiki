@@ -9,7 +9,7 @@ jl #start a Julia1.0 REPL
 ] activate v1.0 #activate default environment
 ] add BenchmarkTools 
 ] add PkgBenchmark#master #add PkgBenchmark and checkout master branch with the #master postfix
-] dev Mimi #add local Mimi
+] dev Mimi #add local Mimi dev 
 
 #look at the status
 ] st
