@@ -5,12 +5,12 @@ Currently we will use the [PkgBenchmark](https://github.com/JuliaCI/PkgBenchmark
 To use these tools, use Julia 1.0, and versions of Mimi that has been ported to Julia 1.0.  You will also need to work on the Master branch of PkgBenchmark, as opposed to the latest tagged version.  Note that **you must work in your Julia default environment**, as as PkgBenchmark cannot yet pick up other environments.  A setup for working with these tools may look like the following:
 
 ```Julia
-jl //start a Julia1.0 REPL
-] activate default //activate default environment
-] add PkgBenchmark#master //add PkgBenchmark and checkout master branch 
-] add Mimi#master //add Mimi and checkout master branch
+jl #start a Julia1.0 REPL
+] activate default #activate default environment
+] add PkgBenchmark#master #add PkgBenchmark and checkout master branch 
+] add Mimi#master #add Mimi and checkout master branch
 
-//look at the status
+#look at the status
 ] st
     Status `~/.julia/dev/Mimi/default/Project.toml`
   [e4e893b0] Mimi v0.5.0+ #master (https://github.com/anthofflab/Mimi.jl.git)
@@ -28,10 +28,10 @@ The first step is to produce the `.json` results files for both test runs.
 ````julia
 using PkgBenchmark 
 
-//get first run results
+#get first run results
 benchmarkpkg(benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "masterrun.json")
 
-//change branch and get second run results
+#change branch and get second run results
 add Mimi#branch
 benchmarkpkg(benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
 ````
