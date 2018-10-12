@@ -33,7 +33,7 @@ benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resul
 
 #checkout your new branch now
 
-benchmarkpkg(benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
+benchmarkpkg("/Users/lisarennels/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
 ````
 
 The next step will be to compare the two results files and output a formatted Markdown file, which presents the results and a also notes any significant regressions or improvements.
