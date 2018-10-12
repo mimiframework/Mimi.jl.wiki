@@ -32,11 +32,11 @@ using PkgBenchmark
 
 #checkout your master or baseline branch now
 
-benchmarkpkg("~/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "masterrun.json")
+benchmarkpkg(joinpath(ENV["HOME"], ".julia/dev/Mimi/benchmark/benchmarks.jl"), resultfile = "masterrun.json")
 
 #checkout your new branch now
 
-benchmarkpkg("~/.julia/dev/Mimi/benchmark/benchmarks.jl", resultfile =  "enhancementrun.json")
+benchmarkpkg(joinpath(ENV["HOME"], ".julia/dev/Mimi/benchmark/benchmarks.jl"), resultfile = "enhancementrun.json")
 ````
 
 The next step will be to compare the two results files and output a formatted Markdown `.md` file, which presents the results and also highlights any significant regressions or improvements.  Note that this assumes your first argument to `judge` is the "target" run and the second is the "baseline" run.
