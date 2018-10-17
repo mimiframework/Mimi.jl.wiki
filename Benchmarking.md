@@ -25,6 +25,8 @@ jl #start a Julia1.0 REPL
 #### Benchmarking
 
 The benchmarking tool depends on the `Mimi/bechmark/benchmarks.jl` file, which instructs it on what code to test.  This file can be changed, but since it must be consistent between compared branches in order to get sensible results, **do not change this file without communicating with the rest of the development team**.  Currently the script calls `RegionTutorialBenchmarks.jl`, which runs both the one-region and two-region tutorials.  In summary, the workflow for benchmarking will include running the test code for both branches being considered, save a results `.json` file for each, and then comparing the two files and outputting this comparison into a pre-formatted Markdown `.md` file.
+
+**Before benchmarking be sure to run scripts once to account for method compilation time**
  
 The first step is to produce the `.json` results files for both test runs.  
 
