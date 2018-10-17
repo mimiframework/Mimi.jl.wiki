@@ -2,7 +2,7 @@ Mimi will use the [PkgBenchmark](https://github.com/JuliaCI/PkgBenchmark.jl) pac
 
 Note that it would be prudent to also run these tests between two identical Mimi versions (ie. run master twice, saving each run to different files and then comparing them), to ensure that the package is properly benchmarking.  This comparison file **should** show no significant differences.
 
-#### Required Infrastructure
+### Required Infrastructure
 
 To use these tools, use Julia 1.0, and versions of Mimi that has been ported to Julia 1.0.  You will also need to work on the Master branch of PkgBenchmark (thus the call to `add PkgBenchmark#master`), as opposed to the latest tagged version. A setup for working with these tools may look like the following:
 
@@ -22,7 +22,7 @@ jl #start a Julia1.0 REPL
   
 ```
 
-#### Benchmarking
+### Benchmarking
 
 The benchmarking tool depends on the `Mimi/bechmark/benchmarks.jl` file, which instructs it on what code to test.  This file can be changed, but since it must be consistent between compared branches in order to get sensible results, **do not change this file without communicating with the rest of the development team**.  Currently the script calls `RegionTutorialBenchmarks.jl`, which runs both the one-region and two-region tutorials.  In summary, the workflow for benchmarking will include running the test code for both branches being considered, save a results `.json` file for each, and then comparing the two files and outputting this comparison into a pre-formatted Markdown `.md` file.
 
