@@ -4,11 +4,11 @@ Note that it would be prudent to also run these tests between two identical Mimi
 
 #### Required Infrastructure
 
-To use these tools, use Julia 1.0, and versions of Mimi that has been ported to Julia 1.0.  You will also need to work on the Master branch of PkgBenchmark (thus the call to `add PkgBenchmark#master`), as opposed to the latest tagged version.  Note that **you must work in your Julia default environment**, because PkgBenchmark cannot yet pick up other environments.  A setup for working with these tools may look like the following:
+To use these tools, use Julia 1.0, and versions of Mimi that has been ported to Julia 1.0.  You will also need to work on the Master branch of PkgBenchmark (thus the call to `add PkgBenchmark#master`), as opposed to the latest tagged version. A setup for working with these tools may look like the following:
 
 ```Julia
 jl #start a Julia1.0 REPL
-] activate --shared v1.0 #activate default environment
+] activate --shared v1.0 #activate desired environment
 ] add BenchmarkTools 
 ] add PkgBenchmark#master #add PkgBenchmark and checkout master branch with the #master postfix
 ] dev Mimi #add local Mimi dev 
@@ -16,6 +16,7 @@ jl #start a Julia1.0 REPL
 #look at the status
 ] st
     Status `~/.julia/dev/Mimi/default/Project.toml`
+  [6e4b80f9] BenchmarkTools v0.4.1
   [e4e893b0] Mimi v0.5.0+ [`~/.julia/dev/Mimi`]
   [32113eaa] PkgBenchmark v0.1.1+ #master (https://github.com/JuliaCI/PkgBenchmark.jl.git)
   
@@ -32,11 +33,11 @@ using PkgBenchmark
 
 #checkout your master or baseline branch now
 
-benchmarkpkg(joinpath(ENV["HOME"], ".julia/dev/Mimi/benchmark/benchmarks.jl"), resultfile = "masterrun.json")
+benchmarkpkg("Mimi", resultfile = "masterrun.json")
 
 #checkout your new branch now
 
-benchmarkpkg(joinpath(ENV["HOME"], ".julia/dev/Mimi/benchmark/benchmarks.jl"), resultfile = "enhancementrun.json")
+benchmarkpkg("Mimi", resultfile = "enhancementrun.json")
 ````
 
 The next step will be to compare the two results files and output a formatted Markdown `.md` file, which presents the results and also highlights any significant regressions or improvements.  Note that this assumes your first argument to `judge` is the "target" run and the second is the "baseline" run.
